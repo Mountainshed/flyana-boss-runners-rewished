@@ -12,7 +12,10 @@
   color-scheme: light;
 }
 
-html { background: #fff; }
+/* The page is exactly the menu's width. With overflow hidden here, the body
+   clips its own decorations; otherwise the tilted wings' boxes would stretch
+   Chrome's popup wider and leave a white strip down the side. */
+html { width: 320px; overflow: hidden; background: #fff; }
 body {
   position: relative;
   margin: 0;
