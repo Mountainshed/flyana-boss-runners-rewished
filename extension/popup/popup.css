@@ -30,12 +30,20 @@ body {
 
 /* ---------- decorations ---------- */
 .decor { position: absolute; pointer-events: none; }
-.wing { top: -2px; width: 74px; height: 74px; }
-.wing-left { left: -2px; }
-.wing-right { right: -2px; transform: scaleX(-1); }
-.pot { bottom: 4px; width: 54px; height: 64px; }
-.pot-left { left: 8px; }
-.pot-right { right: 8px; }
+/* Both wings and both pots lean in toward the center, mirror images of each
+   other. Wings pivot near their top outer tip, so the tip stays in the
+   corner while the small lower wing swings out to touch the side. Pots pivot
+   on their inner bottom corner, so the plant leans toward the middle. */
+.wing { top: 0; width: 74px; height: 74px; }
+.wing-left { left: 0; transform-origin: 5.5px 13px; transform: rotate(var(--wing-tilt)); }
+/* The right wing is the left wing mirrored: flip it across its box, then
+   turn it the other way about the mirrored pivot. */
+.wing-right { right: 0; transform-origin: 0 0;
+  transform: translate(68.5px, 13px) rotate(calc(-1 * var(--wing-tilt))) translate(-68.5px, -13px) translate(74px, 0) scaleX(-1); }
+.pot { bottom: 4px; width: 54px; height: 64.8px; }
+.pot-left { left: var(--pot-shift); transform-origin: 37.8px 63px; transform: rotate(var(--pot-tilt)); }
+.pot-right { right: var(--pot-shift); transform-origin: 16.2px 63px; transform: rotate(calc(-1 * var(--pot-tilt))); }
+:root { --wing-tilt: 20deg; --pot-tilt: 14deg; --pot-shift: -14px; }
 .sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
 .wing-right .sparkle { animation-delay: 1.2s; }
 @keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
@@ -123,6 +131,3 @@ label.toggle {
 /* ---------- footer, between the two pots ---------- */
 footer { position: absolute; left: 70px; right: 70px; bottom: 14px; }
 .hint { margin: 0; font-size: 11.5px; color: var(--ink-soft); }
-.credit { margin: 3px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .04em;
-  background: linear-gradient(90deg, var(--pink-deep), var(--blue-deep));
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
