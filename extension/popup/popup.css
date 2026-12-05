@@ -1,55 +1,128 @@
-:root { color-scheme: light dark; }
+/* Pink on the left, light blue on the right, everything centered and
+   mirrored. Wings sit in the top corners, potted plants in the bottom. */
+:root {
+  --pink: #f77fb4;
+  --pink-deep: #e0609b;
+  --pink-soft: #ffe0ee;
+  --blue: #5fb4f5;
+  --blue-deep: #3d93d6;
+  --blue-soft: #dcefff;
+  --ink: #4a3a5c;
+  --ink-soft: #7d6f8f;
+  color-scheme: light;
+}
+
+html { background: #fff; }
 body {
-  margin: 0; padding: 14px 16px 12px; width: 300px;
-  font: 13px/1.45 system-ui, sans-serif;
-  background: #fff; color: #202124;
+  position: relative;
+  margin: 0;
+  width: 320px;
+  padding: 22px 26px 84px;
+  box-sizing: border-box;
+  font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(90deg, #ffd3e6 0%, #ffe6f1 38%, #e6f3ff 62%, #cfe8ff 100%);
+  overflow: hidden;
 }
-h1 { font-size: 15px; margin: 0 0 10px; }
-h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #5f6368; margin: 0 0 6px; }
-.artist { margin-bottom: 10px; }
-label {
-  display: flex; gap: 10px; align-items: flex-start;
-  padding: 8px 10px; margin-bottom: 6px; border: 1px solid #dadce0; border-radius: 8px; cursor: pointer;
+
+/* ---------- decorations ---------- */
+.decor { position: absolute; pointer-events: none; }
+.wing { top: -2px; width: 74px; height: 74px; }
+.wing-left { left: -2px; }
+.wing-right { right: -2px; transform: scaleX(-1); }
+.pot { bottom: 4px; width: 54px; height: 64px; }
+.pot-left { left: 8px; }
+.pot-right { right: 8px; }
+.sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
+.wing-right .sparkle { animation-delay: 1.2s; }
+@keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { .sparkle { animation: none; } }
+
+/* ---------- title ---------- */
+header { position: relative; padding: 4px 48px 0; min-height: 52px; display: flex; align-items: center; justify-content: center; }
+h1 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: .2px;
+  background: linear-gradient(90deg, var(--pink-deep), #a66fd1, var(--blue-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-label:has(input:checked) { border-color: #1a73e8; background: #e8f0fe; }
-input { margin: 2px 0 0; accent-color: #1a73e8; }
-.name { font-weight: 600; }
-.desc { color: #5f6368; font-size: 12px; }
-.toggle { justify-content: space-between; align-items: center; margin-top: 10px; }
-.toggle:has(input:checked) { border-color: #dadce0; background: none; }
+
+/* ---------- each artist ---------- */
+.artist { position: relative; margin-top: 12px; }
+h2 {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  margin: 0 0 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+h2::before, h2::after { content: ""; height: 1px; width: 42px; }
+h2::before { background: linear-gradient(90deg, transparent, var(--pink)); }
+h2::after { background: linear-gradient(90deg, var(--blue), transparent); }
+
+/* Version cards: centered text, the whole card is the button. */
+label.version {
+  position: relative;
+  display: block;
+  margin: 0 auto 8px;
+  padding: 9px 14px;
+  border: 2px solid rgba(255, 255, 255, .9);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .62);
+  cursor: pointer;
+  transition: background .15s, box-shadow .15s, border-color .15s;
+}
+label.version:hover { background: rgba(255, 255, 255, .85); }
+label.version:has(input:checked) {
+  border-color: transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg, var(--pink), var(--blue)) border-box;
+  box-shadow: 0 3px 12px rgba(166, 111, 209, .22);
+}
+label.version:has(input:focus-visible) { outline: 2px solid #a66fd1; outline-offset: 2px; }
+/* The real radio button stays for keyboards and screen readers, but hidden. */
+label.version input { position: absolute; opacity: 0; pointer-events: none; }
+.name { font-weight: 700; font-size: 13.5px; }
+.desc { color: var(--ink-soft); font-size: 12px; margin-top: 2px; }
+label.version:has(input:checked) .name::before,
+label.version:has(input:checked) .name::after { content: "\2665"; font-size: 10px; margin: 0 6px; vertical-align: 1px; }
+label.version:has(input:checked) .name::before { color: var(--pink); }
+label.version:has(input:checked) .name::after { color: var(--blue); }
+
+/* Every-search switch: label centered, switch centered under it. */
+label.toggle {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  margin: 12px auto 0;
+  padding: 10px 14px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .45);
+  cursor: pointer;
+}
 .toggle input {
-  appearance: none; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 10px;
-  background: #bdc1c6; position: relative; cursor: pointer; transition: background .15s;
+  appearance: none; margin: 0; flex: none;
+  width: 40px; height: 22px; border-radius: 11px;
+  background: #d9d3e3; position: relative; cursor: pointer; transition: background .2s;
 }
 .toggle input::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-  border-radius: 50%; background: #fff; transition: transform .15s;
+  content: ""; position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s;
 }
-.toggle input:checked { background: #1a73e8; }
-.toggle input:checked::after { transform: translateX(14px); }
-.toggle input:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
-.hint { color: #5f6368; font-size: 12px; margin: 4px 0 0; }
-@media (prefers-color-scheme: dark) {
-  body { background: #202124; color: #e8eaed; }
-  h2, .desc, .toggle { justify-content: space-between; align-items: center; margin-top: 10px; }
-.toggle:has(input:checked) { border-color: #dadce0; background: none; }
-.toggle input {
-  appearance: none; flex: none; width: 34px; height: 20px; margin: 0; border-radius: 10px;
-  background: #bdc1c6; position: relative; cursor: pointer; transition: background .15s;
-}
-.toggle input::after {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-  border-radius: 50%; background: #fff; transition: transform .15s;
-}
-.toggle input:checked { background: #1a73e8; }
-.toggle input:checked::after { transform: translateX(14px); }
-.toggle input:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
-.hint { color: #9aa0a6; }
-  label { border-color: #3c4043; }
-  label:has(input:checked) { border-color: #8ab4f8; background: #2b3a55; }
-  input { accent-color: #8ab4f8; }
-  .toggle:has(input:checked) { border-color: #3c4043; }
-  .toggle input { background: #5f6368; }
-  .toggle input:checked { background: #8ab4f8; }
-  .toggle input:checked::after { background: #202124; }
-}
+.toggle input:checked { background: linear-gradient(90deg, var(--pink), var(--blue)); }
+.toggle input:checked::after { transform: translateX(18px); }
+.toggle input:focus-visible { outline: 2px solid #a66fd1; outline-offset: 2px; }
+
+/* ---------- footer, between the two pots ---------- */
+footer { position: absolute; left: 70px; right: 70px; bottom: 14px; }
+.hint { margin: 0; font-size: 11.5px; color: var(--ink-soft); }
+.credit { margin: 3px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .04em;
+  background: linear-gradient(90deg, var(--pink-deep), var(--blue-deep));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }

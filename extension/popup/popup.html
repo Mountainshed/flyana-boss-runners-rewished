@@ -5,9 +5,83 @@
 <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <h1 id="title"></h1>
-  <div id="artists"></div>
-  <p class="hint">Takes effect on your next search.</p>
+  <!-- Decorations: fairy wings in the top corners, each in the opposite
+       color of its side (blue on the pink side, pink on the blue side), and
+       a potted cactus and a potted plant in the bottom corners. -->
+  <svg class="decor wing wing-left" viewBox="0 0 80 80" aria-hidden="true">
+    <defs>
+      <linearGradient id="wingBlueUp" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#5fb4f5"/>
+      </linearGradient>
+      <linearGradient id="wingBlueLow" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d6edff"/><stop offset="1" stop-color="#7cc3f7"/>
+      </linearGradient>
+    </defs>
+    <path d="M64 52 C60 30 40 4 16 3 C4 3 0 14 5 25 C14 42 40 50 64 52 Z" fill="url(#wingBlueUp)" fill-opacity=".88" stroke="#3d93d6" stroke-width="1.2"/>
+    <path d="M64 52 C60 30 40 4 16 3 C4 3 0 14 5 25 C14 42 40 50 64 52 Z" transform="translate(16 13) scale(.75)" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/>
+    <path d="M64 55 C50 55 32 58 25 67 C20 75 28 80 37 77 C50 72 60 64 64 55 Z" fill="url(#wingBlueLow)" fill-opacity=".88" stroke="#3d93d6" stroke-width="1.2"/>
+    <path d="M64 55 C50 55 32 58 25 67 C20 75 28 80 37 77 C50 72 60 64 64 55 Z" transform="translate(19.2 16.5) scale(.7)" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/>
+    <path d="M64 52 Q36 30 12 10 M64 52 Q34 40 8 22 M64 52 Q50 26 34 8 M64 55 Q42 62 28 72 M64 55 Q52 66 40 75" stroke="#3d93d6" stroke-width=".6" stroke-opacity=".5" fill="none"/>
+    <g fill="#fff" fill-opacity=".85"><circle cx="11" cy="12" r="2.6"/><circle cx="22" cy="7" r="1.6"/><circle cx="8" cy="22" r="1.4"/><circle cx="29" cy="74" r="1.8"/></g>
+    <circle cx="64" cy="53.5" r="2.2" fill="#3d93d6"/>
+    <path class="sparkle" d="M50 12 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 z" fill="#ffffff"/>
+  </svg>
+  <svg class="decor wing wing-right" viewBox="0 0 80 80" aria-hidden="true">
+    <defs>
+      <linearGradient id="wingPinkUp" x1="1" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#ffd1e6"/><stop offset="1" stop-color="#f77fb4"/>
+      </linearGradient>
+      <linearGradient id="wingPinkLow" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe0ee"/><stop offset="1" stop-color="#f99cc6"/>
+      </linearGradient>
+    </defs>
+    <path d="M64 52 C60 30 40 4 16 3 C4 3 0 14 5 25 C14 42 40 50 64 52 Z" fill="url(#wingPinkUp)" fill-opacity=".88" stroke="#e0609b" stroke-width="1.2"/>
+    <path d="M64 52 C60 30 40 4 16 3 C4 3 0 14 5 25 C14 42 40 50 64 52 Z" transform="translate(16 13) scale(.75)" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/>
+    <path d="M64 55 C50 55 32 58 25 67 C20 75 28 80 37 77 C50 72 60 64 64 55 Z" fill="url(#wingPinkLow)" fill-opacity=".88" stroke="#e0609b" stroke-width="1.2"/>
+    <path d="M64 55 C50 55 32 58 25 67 C20 75 28 80 37 77 C50 72 60 64 64 55 Z" transform="translate(19.2 16.5) scale(.7)" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-opacity=".7" stroke-width=".9"/>
+    <path d="M64 52 Q36 30 12 10 M64 52 Q34 40 8 22 M64 52 Q50 26 34 8 M64 55 Q42 62 28 72 M64 55 Q52 66 40 75" stroke="#e0609b" stroke-width=".6" stroke-opacity=".5" fill="none"/>
+    <g fill="#fff" fill-opacity=".85"><circle cx="11" cy="12" r="2.6"/><circle cx="22" cy="7" r="1.6"/><circle cx="8" cy="22" r="1.4"/><circle cx="29" cy="74" r="1.8"/></g>
+    <circle cx="64" cy="53.5" r="2.2" fill="#e0609b"/>
+    <path class="sparkle" d="M50 12 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6 z" fill="#ffffff"/>
+  </svg>
+
+  <svg class="decor pot pot-left" viewBox="0 0 60 72" aria-hidden="true">
+    <!-- Cactus with a pink flower -->
+    <path d="M24 46 V22 a6 6 0 0 1 12 0 V46 Z" fill="#5fb878" stroke="#3f8f57" stroke-width="1.2"/>
+    <path d="M24 36 H18 a4 4 0 0 1 -4 -4 V26 a3.5 3.5 0 0 1 7 0 V30 H24" fill="#5fb878" stroke="#3f8f57" stroke-width="1.2"/>
+    <path d="M36 32 H41 a4 4 0 0 0 4 -4 V22 a3.5 3.5 0 0 0 -7 0 V26 H36" fill="#5fb878" stroke="#3f8f57" stroke-width="1.2"/>
+    <path d="M30 18 V44" stroke="#3f8f57" stroke-width=".8" opacity=".6"/>
+    <g fill="#eaf7ee"><circle cx="27" cy="24" r=".8"/><circle cx="33" cy="28" r=".8"/><circle cx="27" cy="34" r=".8"/><circle cx="33" cy="40" r=".8"/><circle cx="17.5" cy="28" r=".7"/><circle cx="41.5" cy="25" r=".7"/></g>
+    <g transform="translate(30 15)"><circle r="2.2" fill="#ffd166"/><g fill="#f77fb4"><ellipse cx="0" cy="-4" rx="2" ry="3"/><ellipse cx="3.8" cy="-1" rx="2" ry="3" transform="rotate(72 3.8 -1)"/><ellipse cx="-3.8" cy="-1" rx="2" ry="3" transform="rotate(-72 -3.8 -1)"/></g><circle r="2" fill="#ffd166"/></g>
+    <!-- Clay pot -->
+    <rect x="11" y="44" width="38" height="7" rx="2" fill="#d4774a" stroke="#a9532b" stroke-width="1"/>
+    <path d="M14 51 H46 L42 70 H18 Z" fill="#c8693d" stroke="#a9532b" stroke-width="1"/>
+    <path d="M17 54 H43" stroke="#e39a72" stroke-width="1.4" opacity=".7"/>
+  </svg>
+  <svg class="decor pot pot-right" viewBox="0 0 60 72" aria-hidden="true">
+    <!-- Small leafy plant -->
+    <g stroke="#3f8f57" stroke-width="1">
+      <path d="M30 46 C29 36 22 30 13 28 C14 37 21 44 30 46 Z" fill="#6cc487"/>
+      <path d="M30 46 C31 36 38 30 47 28 C46 37 39 44 30 46 Z" fill="#6cc487"/>
+      <path d="M30 46 C26 34 26 22 30 12 C34 22 34 34 30 46 Z" fill="#7fd197"/>
+      <path d="M30 46 C24 40 18 40 12 42 C17 47 24 48 30 46 Z" fill="#5fb878"/>
+      <path d="M30 46 C36 40 42 40 48 42 C43 47 36 48 30 46 Z" fill="#5fb878"/>
+    </g>
+    <path d="M30 44 V16 M30 46 L16 30 M30 46 L44 30" stroke="#3f8f57" stroke-width=".6" opacity=".55" fill="none"/>
+    <!-- Clay pot (same as the cactus's) -->
+    <rect x="11" y="44" width="38" height="7" rx="2" fill="#d4774a" stroke="#a9532b" stroke-width="1"/>
+    <path d="M14 51 H46 L42 70 H18 Z" fill="#c8693d" stroke="#a9532b" stroke-width="1"/>
+    <path d="M17 54 H43" stroke="#e39a72" stroke-width="1.4" opacity=".7"/>
+  </svg>
+
+  <header>
+    <h1 id="title"></h1>
+  </header>
+  <main id="artists"></main>
+  <footer>
+    <p class="hint">Takes effect on your next search.</p>
+    <p class="credit">by Tarkan Rider</p>
+  </footer>
   <script src="popup.js"></script>
 </body>
 </html>

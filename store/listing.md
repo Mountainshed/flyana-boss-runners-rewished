@@ -35,7 +35,7 @@ with Google.
 > • Respects your system's "reduce motion" setting.
 > • No data collected, no network requests, no ads.
 >
-> Made with the permission of Flyana Boss. Unofficial fan project, not
+> By Tarkan Rider. Made with the permission of Flyana Boss. Unofficial fan project, not
 > affiliated with or endorsed by Google. Free for non-commercial use; source
 > code: https://github.com/Mountainshed/flyana-boss-runners-rewished
 

@@ -6,7 +6,8 @@ your results, the way they did when "You Wish" blew up.
 
 ![Bobbi and Folayan running across a search results page](store/screenshot-1280x800.png)
 
-Made with the permission of Flyana Boss. Not affiliated with Google.
+By Tarkan Rider. Made with the permission of Flyana Boss. Not affiliated
+with Google.
 
 ## What it does
 

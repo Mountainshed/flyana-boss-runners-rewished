@@ -30,6 +30,7 @@
 
     for (const version of SR.availableVersions(artist)) {
       const label = document.createElement("label");
+      label.className = "version";
       const input = Object.assign(document.createElement("input"), {
         type: "radio", name: artist.id, value: version.id, checked: version === current,
       });
@@ -53,7 +54,7 @@
       Object.assign(document.createElement("div"), { className: "name", textContent: "Show on every search" }),
       Object.assign(document.createElement("div"), {
         className: "desc",
-        textContent: `Off: only when you search ${artist.displayName} or a member's name.`,
+        textContent: `When off, they only run when you search ${artist.displayName} or a member's name.`,
       }),
     );
     toggle.append(toggleText, box);

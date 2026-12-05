@@ -1,6 +1,6 @@
 # Notices
 
-Required Notice: Copyright 2026 Mountainshed (https://github.com/Mountainshed)
+Required Notice: Copyright 2026 Tarkan Rider (https://github.com/Mountainshed)
 
 The code and original artwork in this repository are licensed under the
 PolyForm Noncommercial License 1.0.0 (see `LICENSE.md`). In short: anyone may
