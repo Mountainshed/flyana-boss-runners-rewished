@@ -1,0 +1,8 @@
+# Kept on this computer only: unreleased work and internal design files.
+private/
+
+# Build output (made by tools/package.mjs).
+dist/
+
+# Claude Code settings for this folder.
+.claude/

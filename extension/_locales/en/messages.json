@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Flyana Boss Runners ReWished",
+    "description": "The extension's full name."
+  },
+  "extShortName": {
+    "message": "FB ReWished",
+    "description": "Short name shown where space is tight (12 characters or fewer)."
+  },
+  "extDescription": {
+    "message": "Fan-made revival of Google's Flyana Boss Easter egg: Bobbi and Folayan run across your search results. Not affiliated with Google.",
+    "description": "Extension description (132 characters or fewer)."
+  }
+}
