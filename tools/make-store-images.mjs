@@ -1,7 +1,11 @@
 // Makes the extension icons and the Chrome Web Store screenshot from the
 // runner art, then turns them into PNGs with headless Chrome (or Edge).
 //
-//   node tools/make-store-images.mjs
+//   node tools/make-store-images.mjs            screenshot only
+//   node tools/make-store-images.mjs --icons    also redraw the icons
+//
+// The icons shipped since the butterfly redesign are hand-made art (kept in
+// store/art/), so they're only redrawn when --icons is passed.
 //
 // Writes:
 //   extension/icons/icon-16.png, -32, -48, -128   toolbar and store icons
@@ -71,7 +75,7 @@ function iconSvg(size) {
 </svg>`;
 }
 
-for (const size of [16, 32, 48, 128]) {
+if (process.argv.includes("--icons")) for (const size of [16, 32, 48, 128]) {
   const svgFile = join(SRC, `icon-${size}.svg`);
   writeFileSync(svgFile, iconSvg(size));
   const htmlFile = join(SRC, `icon-${size}.html`);

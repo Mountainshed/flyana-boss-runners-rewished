@@ -1,4 +1,4 @@
-// Flyana Boss Default: our own version, in the low-poly house style. The duo
+// Flyana Boss Fairy: our own version, in the low-poly house style. The duo
 // themselves run across, drawn from their current look (their Instagram
 // profile photo): legs and arms moving, a few frames out of step.
 //
@@ -11,7 +11,7 @@
 // glow: true adds a faint light rim so the dark outfits show in dark mode.
 SearchRunners.registerVersion("flyana-boss", {
   id: "default",
-  name: "Flyana Boss Default",
+  name: "Flyana Boss Fairy",
   description: "Our version: low-poly Bobbi and Folayan in their current look, running for real. New touches land here first.",
 
   characters: [

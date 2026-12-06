@@ -24,7 +24,7 @@ with Google.
 > Pick your version from the toolbar icon:
 > • Flyana Boss Original: the 2023 Easter egg as it was, two runners gliding
 >   across in one frozen stride.
-> • Flyana Boss Default: low-poly Bobbi and Folayan in their current look,
+> • Flyana Boss Fairy: low-poly Bobbi and Folayan in their current look,
 >   legs and arms moving for real.
 >
 > Want them every time? Switch on "Show on every search" and they'll run
@@ -44,9 +44,14 @@ with Google.
 **Language:** English
 
 **Graphic assets:**
-- Store icon (128×128): `extension/icons/icon-128.png`
-- Screenshot (1280×800): `store/screenshot-1280x800.png`
-- Small promo tile (440×280): optional, skip for now
+- Store icon (128×128): `extension/icons/icon-128.png` (the butterfly)
+- Screenshots (1280×800), in this order:
+  1. `store/screenshot-1-original.png`
+  2. `store/screenshot-2-fairy.png`
+  3. `store/screenshot-1280x800.png` (the runners on a results page)
+- Small promo tile (440×280): `store/small-tile-440x280.png`
+- Marquee promo tile (1400×560): `store/marquee-1400x560.png`
+- The art as it was delivered (before resizing) is in `store/art/`.
 
 **Official URL:** none. **Homepage URL:**
 https://github.com/Mountainshed/flyana-boss-runners-rewished

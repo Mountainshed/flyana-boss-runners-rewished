@@ -19,7 +19,7 @@ with Google.
   | Version | What it is |
   |---|---|
   | **Flyana Boss Original** | The 2023 Easter egg as it was: two runners hold one frozen stride and glide across. Plays until you pick another. |
-  | **Flyana Boss Default** | Low-poly Bobbi and Folayan in their current look, with legs and arms that actually move. |
+  | **Flyana Boss Fairy** | Low-poly Bobbi and Folayan in their current look, with legs and arms that actually move. |
 
 - Switch on **Show on every search** in the same menu to have them run after
   every Google search, not just Flyana Boss ones.
@@ -37,7 +37,7 @@ request, so they also fire for unrelated searches that use those words.
 
 ## Install
 
-**From the Chrome Web Store:** link coming soon.
+**From the Chrome Web Store:** submitted and in review; the link goes here once it's live.
 
 **From this repository** (Chrome, Edge, Brave and other Chromium browsers):
 

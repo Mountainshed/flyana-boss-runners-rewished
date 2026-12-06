@@ -64,7 +64,7 @@ const html = `<!DOCTYPE html>
   <h1>Flyana Boss Runners ReWished: the art</h1>
   <p>Flat, hard-edged facets lit from the front: the house style from here on.</p>
 
-  <h2>Bobbi and Folayan in their current look <span class="tag">Default</span></h2>
+  <h2>Bobbi and Folayan in their current look <span class="tag">Fairy</span></h2>
   <p>Drawn from the two reference photos: hair and outfits copied, simplified to a few facets each so they still read at 30 px tall.</p>
   ${["patchwork", "halter"].map((k) => `
   <div class="card dark" style="margin-bottom:10px">
@@ -96,7 +96,7 @@ const html = `<!DOCTYPE html>
   ${["dark", "light"].map((mode) => `
   <div class="serp ${mode}">
     <div class="tabs"><span>AI Mode</span><b>All</b><span>Images</span><span>Videos</span><span>News</span><span>Shopping</span></div>
-    ${lane("Default: Bobbi and Folayan", [
+    ${lane("Fairy: Bobbi and Folayan", [
       sprite("patchwork", 48, 8, 0, 0),
       sprite("halter", 48, 8, 36, 3),
     ], mode, 1)}
