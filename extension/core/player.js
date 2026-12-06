@@ -96,11 +96,18 @@
     return outer;
   }
 
+  // Ends the current run, if any: the pair disappears at once.
+  function stop() {
+    document.querySelectorAll(`[${STAGE_ATTR}]`).forEach((n) => n.remove());
+  }
+
   function play(pack) {
+    // Never start moving art for someone who asked for less motion.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
     const characters = resolveCharacters(pack);
     if (characters.length === 0) return null;
 
-    document.querySelectorAll(`[${STAGE_ATTR}]`).forEach((n) => n.remove());
+    stop();
 
     const { scene } = pack;
     const lane = scene.lane ?? {};
@@ -150,9 +157,11 @@
         : [{ transform: offLeft }, { transform: offRight }],
       { duration: scene.durationMs ?? 6000, easing: "linear" },
     );
+    // Removing the stage (stop) also halts its animations, so whichever way a
+    // run ends, only its own stage goes; a newer run is never touched.
     animation.finished.then(() => host.remove(), () => host.remove());
     return animation;
   }
 
-  Object.assign(SearchRunners, { play, resolveCharacters });
+  Object.assign(SearchRunners, { play, stop, resolveCharacters });
 })();
