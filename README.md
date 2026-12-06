@@ -26,14 +26,13 @@ with Google.
 
 ### Search words
 
-`flyana boss`, `flyanaboss`, `bobbi lanea` (also `bobbi lanea tyler`),
-`bobbilanea`, `bobby lanea`, `folayan omi`, `kunerede` (also
-`folayan kunerede`), `yiiinka`, `yinka`, `marky style`, `markystyle`,
-`big mark`, `chicken man` and `chickenman`. Matching ignores capital letters,
-accents and punctuation, and needs whole words. First names on their own
-(`bobbi`, `folayan`) don't count, so searches about other people with those
-names stay runner-free. `yinka`, `big mark` and `chicken man` were added on
-request, so they also fire for unrelated searches that use those words.
+`flyana boss`, `flyanaboss`, `bobbi` (also `bobbi lanea tyler`),
+`bobbilanea`, `bobby lanea`, `folayan` (also `folayan omi kunerede`),
+`kunerede`, `yiiinka`, `yinka`, `marky style`, `markystyle`, `big mark`,
+`chicken man` and `chickenman`. Matching ignores capital letters, accents and
+punctuation, and needs whole words. `bobbi`, `folayan`, `yinka`, `big mark`
+and `chicken man` were added on request, so they also fire for unrelated
+searches that use those words, such as "Bobbi Brown makeup".
 
 ## Install
 

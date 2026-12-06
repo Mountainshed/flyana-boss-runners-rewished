@@ -16,16 +16,15 @@ SearchRunners.registerArtist({
 
   // Matched against the search box text, case- and punctuation-insensitive,
   // as whole words: "flyana boss songs" matches, "flyanabossy" does not.
-  // First names alone ("bobbi", "folayan") are left out on purpose: they'd
-  // also fire for other people with those names. "yinka", "big mark" and
-  // "chicken man" are in by request, so they also fire for unrelated searches
-  // that use those words.
+  // "bobbi", "folayan", "yinka", "big mark" and "chicken man" are in by
+  // request, so they also fire for unrelated searches that use those words
+  // (for example "bobbi brown makeup").
   triggers: {
     phrases: [
       "flyana boss", "flyanaboss",
-      "bobbi lanea", "bobbilanea", // also covers "bobbi lanea tyler"
+      "bobbi", "bobbilanea", // "bobbi" also covers "bobbi lanea (tyler)"
       "bobby lanea", // a common misspelling
-      "folayan omi", "kunerede", // covers "folayan omi kunerede", "folayan kunerede"
+      "folayan", "kunerede", // "folayan" also covers "folayan omi (kunerede)"
       "yiiinka", "yinka", // Folayan's solo name (YiiiNKA) and her given name
       "marky style", "markystyle", // Folayan's husband, the duo's producer
       "big mark", "chicken man", "chickenman", // Marky Style's alter egos

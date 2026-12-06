@@ -18,7 +18,7 @@ with Google.
 > Remember when you searched Flyana Boss in 2023 and two little runners
 > dashed across your Google results? They're back.
 >
-> Search "Flyana Boss" (or Bobbi LaNea, Folayan Omi, YiiiNKA, Marky Style and
+> Search "Flyana Boss" (or Bobbi, Folayan, YiiiNKA, Marky Style and
 > more) on Google and the runners cross the top of your results.
 >
 > Pick your version from the toolbar icon:
