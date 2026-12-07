@@ -36,7 +36,7 @@ searches that use those words, such as "Bobbi Brown makeup".
 
 ## Install
 
-**From the Chrome Web Store:** submitted and in review; the link goes here once it's live.
+**From the Chrome Web Store:** [Flyana Boss Runners ReWished](https://chromewebstore.google.com/detail/flyana-boss-runners-rewis/ckmkoejnmdgffabdhbmkffgkilkkddgg). Click **Add to Chrome**.
 
 **From this repository** (Chrome, Edge, Brave and other Chromium browsers):
 
